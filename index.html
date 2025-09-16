@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BitWiperz</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-container">
+
+  <!-- Header -->
+  <header>
+    <h1>BitWiperz</h1>
+    <p>Secure Device Wiping • Professional Dashboard</p>
+  </header>
+
+  <!-- Panels -->
+  <div class="panels">
+    <!-- Action Panel -->
+    <div class="panel hover-scale">
+      <h2>Actions</h2>
+      <p>Prepare USB and start wipe process for connected devices.</p>
+      <button id="flashUsbBtn" class="btn btn-blue">
+        <!-- Bolt Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+        </svg>
+        Flash USB
+      </button>
+      <div id="usbStatus" class="status hidden">
+        <!-- Check Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+        USB Ready
+      </div>
+      <button id="startWipeBtn" class="btn btn-red">
+        <!-- Arrow Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M4 4v6h6M20 20v-6h-6"/>
+        </svg>
+        Start Wipe
+      </button>
+    </div>
+
+    <!-- Dashboard Panel -->
+    <div class="panel hover-scale">
+      <h2>Dashboard</h2>
+      <p>Connected devices overview.</p>
+      <ul>
+        <li>Total Devices: <span id="totalDevices">0</span></li>
+        <li>USB Status: <span id="usbReady">Not Ready</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Device Table -->
+  <div class="panel hover-scale">
+    <h2>Connected Devices</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Capacity</th>
+        </tr>
+      </thead>
+      <tbody id="deviceTableBody"></tbody>
+    </table>
+  </div>
+
+  <!-- Warning Modal -->
+  <div id="warningModal" class="modal hidden">
+    <div class="modal-content modal-slide">
+      <!-- Exclamation Icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon-large text-red" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M10.29 3.86L1.82 18a1 1 0 0 0 .86 1.5h18.64a1 1 0 0 0 .86-1.5L13.71 3.86a1 1 0 0 0-1.71 0zM12 9v4m0 4h.01"/>
+      </svg>
+      <h3>Warning</h3>
+      <p>All data will be <strong class="text-red">permanently erased</strong> and cannot be recovered. Are you absolutely sure you want to continue?</p>
+      <div class="modal-buttons">
+        <button id="cancelWarning" class="btn btn-gray">Cancel</button>
+        <button id="continueWarning" class="btn btn-red">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Restart Modal -->
+  <div id="restartModal" class="modal hidden">
+    <div class="modal-content modal-zoom">
+      <h3>Restart Required</h3>
+      <p>System will restart automatically in <span id="countdown">5</span> seconds.</p>
+      <div class="modal-buttons">
+        <button id="cancelRestart" class="btn btn-gray">Cancel</button>
+        <button id="restartNow" class="btn btn-blue">Restart Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 <strong>BitWiperz</strong> — Professional Device Wiping
+  </footer>
+
+</div>
+
+<script src="renderer.js"></script>
+</body>
+</html>
